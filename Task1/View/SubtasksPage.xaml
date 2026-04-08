@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task1.View.SubtasksPage"
+             Title="Подзадачи">
+
+    <Grid RowDefinitions="*,Auto,Auto">
+        <CarouselView x:Name="SubtasksCarouselView"
+                      Loop="False"
+                      PeekAreaInsets="40">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Frame HeightRequest="300" 
+                           CornerRadius="15" 
+                           BackgroundColor="#2A2A3E"
+                           Margin="10">
+                        <VerticalStackLayout Spacing="15" 
+                                             Padding="20" 
+                                             VerticalOptions="Center">
+
+                            <HorizontalStackLayout Spacing="10">
+                                <CheckBox IsChecked="{Binding IsDone}" />
+                                <Label Text="{Binding Name}" 
+                                       FontSize="20" 
+                                       TextColor="White"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+
+            <CarouselView.IndicatorView>
+                <IndicatorView IndicatorColor="Gray"
+                               SelectedIndicatorColor="White"
+                               Margin="0,0,0,10"/>
+            </CarouselView.IndicatorView>
+        </CarouselView>
+
+        <Button Grid.Row="1" 
+                Text="✓ Отметить выполненной" 
+                Clicked="OnMarkDoneClicked" 
+                Margin="20,10"/>
+
+        <Grid Grid.Row="2" 
+              ColumnDefinitions="*,*,*" 
+              Margin="10">
+            <Button Text="➕ Добавить" 
+                    Clicked="OnAddSubtaskClicked" 
+                    Grid.Column="0"/>
+            <Button Text="✏️ Изменить" 
+                    Clicked="OnEditSubtaskClicked" 
+                    Grid.Column="1" 
+                    Margin="5,0"/>
+            <Button Text="🗑️ Удалить" 
+                    Clicked="OnDeleteSubtaskClicked" 
+                    Grid.Column="2"/>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task1.View.FileManagerPage"
+             Title="Файлы">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <Button Text="📎 Загрузить файл"
+                Clicked="OnUploadFileClicked"
+                Margin="15,10"
+                HeightRequest="45"
+                BackgroundColor="#007AFF"
+                TextColor="White"
+                CornerRadius="8"/>
+
+        <HorizontalStackLayout Grid.Row="1" 
+                                Padding="15,0" 
+                                Spacing="10">
+
+            <Button Text="📷 Изображения"
+                    Clicked="OnFilterImagesClicked"
+                    HeightRequest="35"
+                    CornerRadius="5"/>
+
+            <Button Text="📄 Документы"
+                    Clicked="OnFilterDocumentsClicked"
+                    HeightRequest="35"
+                    CornerRadius="5"/>
+
+            <Button Text="🗑️ Очистить"
+                    Clicked="OnClearFilterClicked"
+                    HeightRequest="35"
+                    CornerRadius="5"/>
+
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="FilesCollectionView"
+                        Grid.Row="2"
+                        Margin="15"
+                        SelectionMode="Single">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" CornerRadius="8">
+                        <HorizontalStackLayout Spacing="10">
+                            <Image Source="{Binding Icon}" 
+                                   WidthRequest="24" 
+                                   HeightRequest="24"/>
+                            <Label Text="{Binding Name}" 
+                                   FontSize="14"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="30" Spacing="10">
+                    <Label Text="📂" FontSize="50" HorizontalOptions="Center"/>
+                    <Label Text="Нет файлов" 
+                           FontSize="16" 
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

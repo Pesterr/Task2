@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Task1.View"
+             x:Class="Task1.View.LoginPage"
+             Title="Вход"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="📋 Планировщик" 
+                   FontSize="36" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#007AFF"
+                   Margin="0,0,0,30"/>
+
+            <Frame Padding="20" CornerRadius="15" BackgroundColor="White">
+                <VerticalStackLayout Spacing="20">
+
+                    <Label Text="Вход" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,10"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Логин" FontSize="14" TextColor="#666"/>
+                        <Entry x:Name="UsernameEntry" 
+                               Placeholder="Введите логин"
+                               HeightRequest="50"
+                               BackgroundColor="#F5F5F5"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Пароль" FontSize="14" TextColor="#666"/>
+                        <Entry x:Name="PasswordEntry" 
+                               Placeholder="Введите пароль"
+                               IsPassword="True"
+                               HeightRequest="50"
+                               BackgroundColor="#F5F5F5"/>
+                    </VerticalStackLayout>
+
+                    <Button Text="Войти" 
+                            Clicked="OnLoginClicked"
+                            HeightRequest="50"
+                            BackgroundColor="#007AFF"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="25"
+                            Margin="0,10,0,0"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                        <Label Text="Нет аккаунта?" FontSize="14" TextColor="#666"/>
+                        <Label Text="Регистрация" 
+                               FontSize="14"
+                               TextColor="#007AFF"
+                               FontAttributes="Bold"
+                               TextDecorations="Underline">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRegisterTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Тест: admin / admin" 
+                   FontSize="12" 
+                   TextColor="#999"
+                   HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

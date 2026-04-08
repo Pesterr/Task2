@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Task1.View"
+             x:Class="Task1.View.ProfilePage"
+             Title="Профиль">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <controls:UserInfoView x:Name="UserInfoControl"/>
+
+            <Frame Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+
+                    <Button Text="📷 Изменить аватар"
+                            Clicked="OnChangeAvatarClicked"
+                            HeightRequest="45"
+                            BackgroundColor="#007AFF"
+                            TextColor="White"
+                            CornerRadius="8"/>
+
+                    <Button Text="✏️ Редактировать профиль"
+                            Clicked="OnEditProfileClicked"
+                            HeightRequest="45"
+                            BackgroundColor="#34C759"
+                            TextColor="White"
+                            CornerRadius="8"/>
+
+                    <Button Text="📁 Управление файлами"
+                            Clicked="OnManageFilesClicked"
+                            HeightRequest="45"
+                            BackgroundColor="#FF9500"
+                            TextColor="White"
+                            CornerRadius="8"/>
+
+                    <Button Text="🚪 Выйти"
+                            Clicked="OnLogoutClicked"
+                            HeightRequest="45"
+                            BackgroundColor="#FF3B30"
+                            TextColor="White"
+                            CornerRadius="8"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

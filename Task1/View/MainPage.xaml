@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Task1.View"
+             x:Class="Task1.View.MainPage"
+             Title="Главная">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Приветствие и информация о пользователе -->
+            <controls:UserInfoView x:Name="UserInfoControl"/>
+
+            <!-- Статистика -->
+            <controls:StatsView x:Name="StatsControl"/>
+
+            <!-- Быстрые действия -->
+            <Frame Padding="15" CornerRadius="10" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Быстрые действия" 
+                           FontSize="18" 
+                           FontAttributes="Bold"/>
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" 
+                          ColumnSpacing="10" RowSpacing="10">
+
+                        <Button Text="📁 Новый проект"
+                                Clicked="OnNewProjectClicked"
+                                Grid.Row="0" Grid.Column="0"
+                                HeightRequest="50"
+                                BackgroundColor="#007AFF"
+                                TextColor="White"
+                                CornerRadius="8"/>
+
+                        <Button Text="📝 Новая задача"
+                                Clicked="OnNewTaskClicked"
+                                Grid.Row="0" Grid.Column="1"
+                                HeightRequest="50"
+                                BackgroundColor="#34C759"
+                                TextColor="White"
+                                CornerRadius="8"/>
+
+                        <Button Text="📊 Отчеты"
+                                Clicked="OnReportsClicked"
+                                Grid.Row="1" Grid.Column="0"
+                                HeightRequest="50"
+                                BackgroundColor="#FF9500"
+                                TextColor="White"
+                                CornerRadius="8"/>
+
+                        <Button Text="⚙️ Настройки"
+                                Clicked="OnSettingsClicked"
+                                Grid.Row="1" Grid.Column="1"
+                                HeightRequest="50"
+                                BackgroundColor="#8E8E93"
+                                TextColor="White"
+                                CornerRadius="8"/>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Последние проекты -->
+            <Frame Padding="15" CornerRadius="10" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Последние проекты" 
+                           FontSize="18" 
+                           FontAttributes="Bold"/>
+
+                    <CollectionView x:Name="RecentProjectsView"
+                                    HeightRequest="200">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="5"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="10" CornerRadius="5" BorderColor="#DDD">
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="📁" FontSize="20"/>
+                                        <Label Text="{Binding Name}" 
+                                               FontSize="14"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

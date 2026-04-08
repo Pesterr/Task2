@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task1.View.ProjectsPage"
+             Title="Проекты">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="PriorityLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="Padding" Value="10,4"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding Priority}" Value="Срочно">
+                        <Setter Property="BackgroundColor" Value="#FF3B30"/>
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Priority}" Value="Нормально">
+                        <Setter Property="BackgroundColor" Value="#FF9500"/>
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding Priority}" Value="Не срочно">
+                        <Setter Property="BackgroundColor" Value="#34C759"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Button Text="+ Добавить проект" 
+                Clicked="OnAddProjectClicked" 
+                Margin="15,10"
+                HeightRequest="45"
+                BackgroundColor="#007AFF"
+                TextColor="White"
+                FontSize="16"
+                CornerRadius="8"/>
+
+        <CollectionView x:Name="ProjectsCollectionView"
+                        Grid.Row="1"
+                        Margin="15,5,15,15"
+                        SelectionMode="Single"
+                        SelectionChanged="OnProjectSelected">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" 
+                           CornerRadius="10" 
+                           BorderColor="#DDDDDD">
+
+                        <Grid RowDefinitions="Auto,Auto,Auto">
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Label Text="{Binding Name}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding Priority}"
+                                       Style="{StaticResource PriorityLabelStyle}"/>
+                            </Grid>
+
+                            <Label Grid.Row="1"
+                                   Text="{Binding Deadline, StringFormat='Срок: {0:dd.MM.yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="#666666"
+                                   Margin="0,8,0,0"/>
+
+                            <HorizontalStackLayout Grid.Row="2" 
+                                                   Spacing="8"
+                                                   Margin="0,12,0,0">
+
+                                <Button Text="✏️ Изменить"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}"
+                                        HeightRequest="35"
+                                        WidthRequest="100"
+                                        BackgroundColor="#34C759"
+                                        TextColor="White"
+                                        FontSize="13"
+                                        CornerRadius="5"/>
+
+                                <Button Text="🗑️ Удалить"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding .}"
+                                        HeightRequest="35"
+                                        WidthRequest="100"
+                                        BackgroundColor="#FF3B30"
+                                        TextColor="White"
+                                        FontSize="13"
+                                        CornerRadius="5"/>
+
+                                <Button Text="📋 Задачи"
+                                        Clicked="OnViewTasksClicked"
+                                        CommandParameter="{Binding .}"
+                                        HeightRequest="35"
+                                        WidthRequest="100"
+                                        BackgroundColor="#007AFF"
+                                        TextColor="White"
+                                        FontSize="13"
+                                        CornerRadius="5"/>
+                            </HorizontalStackLayout>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="30" Spacing="10">
+                    <Label Text="📁" FontSize="50" HorizontalOptions="Center"/>
+                    <Label Text="Нет проектов" 
+                           FontSize="18" 
+                           HorizontalOptions="Center"
+                           TextColor="#999999"/>
+                    <Label Text="Нажмите кнопку выше чтобы создать проект" 
+                           FontSize="14" 
+                           HorizontalOptions="Center"
+                           TextColor="#AAAAAA"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task1.View.RegisterPage"
+             Title="Регистрация"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="📝 Регистрация" 
+                   FontSize="28" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,30,0,20"/>
+
+            <Frame Padding="20" CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Логин" FontSize="14"/>
+                        <Entry x:Name="UsernameEntry" 
+                               Placeholder="Придумайте логин"
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Email" FontSize="14"/>
+                        <Entry x:Name="EmailEntry" 
+                               Placeholder="your@email.com"
+                               Keyboard="Email"
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Пароль" FontSize="14"/>
+                        <Entry x:Name="PasswordEntry" 
+                               Placeholder="Придумайте пароль"
+                               IsPassword="True"
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Подтвердите пароль" FontSize="14"/>
+                        <Entry x:Name="ConfirmPasswordEntry" 
+                               Placeholder="Повторите пароль"
+                               IsPassword="True"
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Аватар (опционально)" FontSize="14"/>
+                        <Button Text="📷 Выбрать фото" 
+                                Clicked="OnPickAvatarClicked"
+                                HeightRequest="45"
+                                BackgroundColor="#8E8E93"
+                                TextColor="White"
+                                CornerRadius="8"/>
+                        <Image x:Name="AvatarPreview"
+                               HeightRequest="100"
+                               WidthRequest="100"
+                               Aspect="AspectFill"
+                               HorizontalOptions="Center"
+                               IsVisible="False">
+                            <Image.Clip>
+                                <EllipseGeometry Center="50,50" RadiusX="50" RadiusY="50"/>
+                            </Image.Clip>
+                        </Image>
+                    </VerticalStackLayout>
+
+                    <Button Text="Зарегистрироваться" 
+                            Clicked="OnRegisterClicked"
+                            HeightRequest="45"
+                            BackgroundColor="#34C759"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="8"
+                            Margin="0,10,0,0"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                        <Label Text="Уже есть аккаунт?" FontSize="14"/>
+                        <Label Text="Войти" 
+                               FontSize="14"
+                               TextColor="#007AFF"
+                               TextDecorations="Underline">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

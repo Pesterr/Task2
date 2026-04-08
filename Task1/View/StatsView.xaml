@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Task1.View.StatsView"
+             x:Name="this">
+
+    <Frame Padding="15" 
+           CornerRadius="10" 
+           BackgroundColor="White"
+           HasShadow="True">
+        <Grid ColumnDefinitions="*,*,*">
+
+            <VerticalStackLayout Grid.Column="0" Spacing="5" HorizontalOptions="Center">
+                <Label x:Name="ProjectsCountLabel" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       TextColor="#007AFF"
+                       HorizontalOptions="Center"/>
+                <Label Text="Проектов" 
+                       FontSize="12" 
+                       TextColor="#666"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="Center">
+                <Label x:Name="TasksCountLabel" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       TextColor="#34C759"
+                       HorizontalOptions="Center"/>
+                <Label Text="Задач" 
+                       FontSize="12" 
+                       TextColor="#666"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" Spacing="5" HorizontalOptions="Center">
+                <Label x:Name="SubtasksCountLabel" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       TextColor="#FF9500"
+                       HorizontalOptions="Center"/>
+                <Label Text="Подзадач" 
+                       FontSize="12" 
+                       TextColor="#666"/>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Frame>
+</ContentView>
